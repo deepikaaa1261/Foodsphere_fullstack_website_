@@ -1,0 +1,264 @@
+/* ==========================================
+   🌐 GLOBAL STYLES & VARIABLES
+   ========================================== */
+:root {
+    /* Color palette inspired by the image */
+    --primary: #FF7020;             /* Vibrant orange for buttons and highlight dots */
+    --primary-hover: #E05E14;
+    --bg-main: #F7EBE1;             /* Cozy soft-warm cream background */
+    --bg-card: #FFFFFF;             /* Crisp white for card elements */
+    --text-main: #1D1E20;           /* Deep dark charcoal/black for high readability */
+    --text-muted: #7D848F;          /* Neutral gray for subtitles, counts, and descriptions */
+    --status-pending: #FF7020;
+    --status-confirmed: #20C997;
+    --border-radius: 24px;          /* Smooth, ultra-rounded corners from the image */
+    --border-radius-sm: 16px;
+    --shadow-sm: 0 4px 15px rgba(29, 30, 32, 0.04);
+    --shadow-md: 0 8px 24px rgba(29, 30, 32, 0.08);
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px 0;
+    line-height: 1.5;
+    background-image: radial-gradient(circle at top right, rgba(255, 112, 32, 0.05), transparent 40%);
+}
+
+/* ==========================================
+   🧱 LAYOUT CONTAINERS
+   ========================================== */
+/* Wraps your sections in a clean mobile phone simulator layout or clean layout grid */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: transparent; /* No bulky header background for a cleaner mobile look */
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    text-align: left; /* Aligned left like "Choose Your Food Today" */
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.06);
+    margin: 35px 0;
+}
+
+h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Accent line replaced with modern sleek design markers */
+h2::after {
+    display: none; /* Removed the old bulky red bar indicator */
+}
+
+/* ==========================================
+   🍕 MENU SECTION (LIST-STYLE & CARD PATTERNS)
+   ========================================== */
+.menu-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.menu-section h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+}
+
+/* Food list styling resembling the "Food Catagori" and main plates */
+.card {
+    background: var(--bg-card);
+    padding: 16px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: row; /* Horizontal layout inspired by the categories list */
+    align-items: center;
+    gap: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.card h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   🛍️ SIDEBAR (CART & ORDER TRACKING)
+   ========================================== */
+.side-section {
+    background: #FBEFE3; /* Light cream wrapper context like the app screen */
+    padding: 24px;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: var(--shadow-sm);
+}
+
+.side-section p {
+    font-size: 0.95rem;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+    margin: 0;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+/* Order History Status Badges mimicking the main cards */
+.order-status {
+    background: var(--bg-card);
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: var(--border-radius-sm);
+    border-left: 5px solid var(--status-pending);
+    box-shadow: var(--shadow-sm);
+}
+
+.order-status:has(strong:contains("CONFIRMED")),
+.order-status:has(strong:contains("DELIVERED")),
+.order-status:has(strong:contains("Delivered")) {
+    border-left-color: var(--status-confirmed);
+}
+
+.order-status p {
+    border: none;
+    padding: 0;
+    display: block;
+    font-weight: normal;
+}
+
+.order-status strong {
+    color: var(--primary);
+    background: rgba(255, 112, 32, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* ==========================================
+   ⚙️ ADMIN PANEL
+   ========================================== */
+.admin-section {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-section form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+@media (max-width: 600px) {
+    .admin-section form {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-section input {
+    background-color: #F8F9FA;
+    padding: 14px 18px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    outline: none;
+    color: var(--text-main);
+    transition: all 0.2s ease-in-out;
+}
+
+.admin-section input:focus {
+    background-color: var(--bg-card);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(255, 112, 32, 0.1);
+}
+
+/* ==========================================
+   🔘 BUTTONS (ORANGE PILL ACTIONS)
+   ========================================== */
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px; /* Fully rounded pill buttons from the reference image */
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 112, 32, 0.2);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 112, 32, 0.3);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.05rem;
+    margin-top: 20px;
+    background: var(--primary);
+    border-radius: 50px;
+}
